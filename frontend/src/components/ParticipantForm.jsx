@@ -43,11 +43,8 @@ export default function ParticipantForm({ busy, message, onSubmit }) {
   return (
     <div className="card-stack">
       <div className="card intro-card">
-        <p className="card-kicker">Your one glorious chance</p>
+        <p className="card-kicker">Your one shot to win your Eidi 🎉</p>
         <h2>Enter your details and wake the wheel.</h2>
-        <p className="card-copy">
-          This is built for phones, fast thumbs, and dramatic results. One number gets one spin.
-        </p>
       </div>
 
       <form className="card form-card" onSubmit={handleSubmit}>
@@ -66,7 +63,7 @@ export default function ParticipantForm({ busy, message, onSubmit }) {
         </label>
 
         <label className="field-group" htmlFor="mobileNumber">
-          <span>Mobile number</span>
+          <span>Bkash number</span>
           <input
             autoComplete="tel"
             disabled={busy}

@@ -22,10 +22,6 @@ export default function RewardReveal({ onReset, rewardLabel }) {
       <p className="card-copy">
         May this Eid reward arrive with style, sparkle, and at least one dramatic retelling.
       </p>
-
-      <button className="secondary-button" onClick={onReset} type="button">
-        Try another number
-      </button>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 const retryMessages = [
-  "Looks like this number already had its turn. One spin only.",
-  "Nice try. The wheel may be festive, but it is not forgetful.",
-  "Second encore denied. Even the fireworks are side-eyeing this attempt.",
-  "The wheel is now pretending not to hear you. Respect the drama.",
-  "At this point the wheel has hired a lawyer.",
-  "You are negotiating with mathematics and losing beautifully.",
+  "শখের তো কমতি নেই।",
+  "ভালো চেষ্টা। চাকা উৎসবমুখর, কিন্তু কিছুই ভুলে না।",
+  "আতশবাজিগুলোও এখন আপনাকে সন্দেহের চোখে দেখছে।",
+  "এখন চাকা আপনাকে না শোনার ভান করছে।",
+  "এ অবস্থায় চাকা আইনজীবী পর্যন্ত নিয়োগ করেছে।",
+  "আপনি গণিতের সাথে দর কষাকষি করছেন, আর সুন্দরভাবে হারছেন।",
 ];
 
 

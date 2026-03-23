@@ -19,11 +19,15 @@ function getTargetRotation(segments, rewardKey) {
   return 360 * 6 + (360 - rewardCenter);
 }
 
-export default function SpinWheel({ onComplete, rewardKey, segments }) {
+export default function SpinWheel({ message, onCenterTap, onComplete, phase, rewardKey, segments }) {
   const [rotation, setRotation] = useState(0);
   const gradient = useMemo(() => buildGradient(segments), [segments]);
 
   useEffect(() => {
+    if (phase !== "spinning") {
+      return undefined;
+    }
+
     const timeoutId = window.setTimeout(() => {
       setRotation(getTargetRotation(segments, rewardKey));
     }, 160);
@@ -36,13 +40,25 @@ export default function SpinWheel({ onComplete, rewardKey, segments }) {
       window.clearTimeout(timeoutId);
       window.clearTimeout(completeId);
     };
-  }, [onComplete, rewardKey, segments]);
+  }, [onComplete, phase, rewardKey, segments]);
+
+  const heading =
+    phase === "ready"
+      ? "Tap the Eid button in the middle when you are ready to spin."
+      : "Whatever happens now is officially not your fault.";
+
+  const footnote =
+    phase === "ready"
+      ? "Your reward is locked in by the backend already. This tap just starts the theatre."
+      : phase === "revealed"
+        ? "Tempted to tap again? The wheel has opinions."
+        : "Backend-chosen destiny. Frontend-approved theatrics.";
 
   return (
     <div className="card wheel-card">
       <div className="wheel-header">
-        <p className="card-kicker">The wheel is deciding</p>
-        <h2>Whatever happens now is officially not your fault.</h2>
+        <p className="card-kicker">{phase === "ready" ? "Ready when you are" : "The wheel is deciding"}</p>
+        <h2>{heading}</h2>
       </div>
 
       <div className="wheel-stage">
@@ -70,11 +86,19 @@ export default function SpinWheel({ onComplete, rewardKey, segments }) {
             );
           })}
 
-          <div className="wheel-center-cap">Eid</div>
+          <button
+            className={`wheel-center-cap ${phase === "ready" ? "ready" : ""}`}
+            onClick={onCenterTap}
+            type="button"
+          >
+            {phase === "ready" ? "Tap to spin" : "Eid"}
+          </button>
         </div>
       </div>
 
-      <p className="wheel-footnote">Backend-chosen destiny. Frontend-approved theatrics.</p>
+      {message && <div className={`message-banner ${message.tone}`}>{message.text}</div>}
+
+      <p className="wheel-footnote">{footnote}</p>
     </div>
   );
 }

@@ -27,6 +27,7 @@ export default function App() {
   const [phase, setPhase] = useState("entry");
   const [rewardData, setRewardData] = useState(null);
   const [message, setMessage] = useState(null);
+  const [wheelMessage, setWheelMessage] = useState(null);
   const [lastSubmittedMobile, setLastSubmittedMobile] = useState("");
   const revealRequestedRef = useRef(false);
 
@@ -37,6 +38,7 @@ export default function App() {
   async function handleSubmit(formData) {
     revealRequestedRef.current = false;
     setMessage(null);
+    setWheelMessage(null);
     setPhase("submitting");
 
     let normalizedMobileNumber = "";
@@ -47,13 +49,13 @@ export default function App() {
 
       const response = await submitSpin(formData);
       setRewardData(response);
-      setPhase("spinning");
+      setPhase("ready");
     } catch (error) {
       if (error instanceof ApiError && error.errorCode === "SPIN_ALREADY_USED") {
         const nextRetryCount = readRetryCount(normalizedMobileNumber) + 1;
         writeRetryCount(normalizedMobileNumber, nextRetryCount);
         setMessage({
-          tone: nextRetryCount === 1 ? "soft" : "playful",
+          tone: "playful",
           text: getRetryMessage(nextRetryCount),
         });
         setPhase("entry");
@@ -65,6 +67,31 @@ export default function App() {
         text: error instanceof Error ? error.message : "Something went wrong. Please try again.",
       });
       setPhase("entry");
+    }
+  }
+
+  function bumpRetryMessage() {
+    if (!lastSubmittedMobile) {
+      return;
+    }
+
+    const nextRetryCount = readRetryCount(lastSubmittedMobile) + 1;
+    writeRetryCount(lastSubmittedMobile, nextRetryCount);
+    setWheelMessage({
+      tone: "playful",
+      text: getRetryMessage(nextRetryCount),
+    });
+  }
+
+  function handleWheelTap() {
+    if (phase === "ready") {
+      setWheelMessage(null);
+      setPhase("spinning");
+      return;
+    }
+
+    if (phase === "revealed") {
+      bumpRetryMessage();
     }
   }
 
@@ -80,6 +107,7 @@ export default function App() {
   function handleTryAnotherNumber() {
     setRewardData(null);
     setMessage(null);
+    setWheelMessage(null);
     setLastSubmittedMobile("");
     revealRequestedRef.current = false;
     setPhase("entry");
@@ -90,14 +118,6 @@ export default function App() {
       <div className="background-orb background-orb-left" />
       <div className="background-orb background-orb-right" />
 
-      <section className="hero-panel">
-        <p className="eyebrow">Eid special</p>
-        <h1>Spin for your salami and let the wheel do the drama.</h1>
-        <p className="hero-copy">
-          One spin per mobile number. Big hope, festive chaos, backend-approved fate.
-        </p>
-      </section>
-
       <section className="experience-panel">
         {(phase === "entry" || phase === "submitting") && (
           <ParticipantForm
@@ -107,10 +127,13 @@ export default function App() {
           />
         )}
 
-        {(phase === "spinning" || phase === "revealed") && rewardData && (
+        {(phase === "ready" || phase === "spinning" || phase === "revealed") && rewardData && (
           <>
             <SpinWheel
               key={`${rewardData.reward_key}:${lastSubmittedMobile}`}
+              message={wheelMessage}
+              phase={phase}
+              onCenterTap={handleWheelTap}
               rewardKey={rewardData.reward_key}
               segments={rewardData.segments}
               onComplete={handleSpinComplete}
