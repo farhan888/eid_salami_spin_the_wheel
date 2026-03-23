@@ -252,12 +252,9 @@ button {
 }
 
 .wheel-label {
-  height: 50%;
-  left: 50%;
+  inset: 0;
   position: absolute;
-  top: 0;
-  transform-origin: bottom center;
-  width: 34%;
+  transform-origin: center center;
 }
 
 .wheel-label span {
@@ -265,11 +262,15 @@ button {
   display: block;
   font-size: 0.74rem;
   font-weight: 800;
+  left: 50%;
   line-height: 1.15;
-  margin: 16px auto 0;
+  max-width: 26%;
+  position: absolute;
   text-align: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-  width: 88%;
+  top: 12%;
+  transform-origin: center center;
+  width: 26%;
 }
 
 .wheel-center-cap {
@@ -293,8 +294,8 @@ button {
 }
 
 .wheel-center-cap.ready {
-  background: radial-gradient(circle at 30% 30%, #fff8e8 0%, #ff6b35 100%);
-  color: white;
+  background: radial-gradient(circle at 30% 30%, #fff8e8 0%, #ffd166 100%);
+  color: var(--text);
   font-size: 0.95rem;
   line-height: 1.05;
   padding: 10px;

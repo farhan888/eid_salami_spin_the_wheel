@@ -55,7 +55,7 @@ export default function App() {
         const nextRetryCount = readRetryCount(normalizedMobileNumber) + 1;
         writeRetryCount(normalizedMobileNumber, nextRetryCount);
         setMessage({
-          tone: "playful",
+          tone: "soft",
           text: getRetryMessage(nextRetryCount),
         });
         setPhase("entry");
@@ -78,7 +78,7 @@ export default function App() {
     const nextRetryCount = readRetryCount(lastSubmittedMobile) + 1;
     writeRetryCount(lastSubmittedMobile, nextRetryCount);
     setWheelMessage({
-      tone: "playful",
+      tone: "soft",
       text: getRetryMessage(nextRetryCount),
     });
   }

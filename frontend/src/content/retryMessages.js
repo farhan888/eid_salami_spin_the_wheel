@@ -1,10 +1,10 @@
 const retryMessages = [
-  "শখের তো কমতি নেই।",
-  "ভালো চেষ্টা। চাকা উৎসবমুখর, কিন্তু কিছুই ভুলে না।",
-  "আতশবাজিগুলোও এখন আপনাকে সন্দেহের চোখে দেখছে।",
-  "এখন চাকা আপনাকে না শোনার ভান করছে।",
-  "এ অবস্থায় চাকা আইনজীবী পর্যন্ত নিয়োগ করেছে।",
-  "আপনি গণিতের সাথে দর কষাকষি করছেন, আর সুন্দরভাবে হারছেন।",
+  "Desire level: unlimited. Luck level: still buffering.",
+  "Nice try. The wheel remembers everything… especially your losses.",
+  "Even the confetti paused to judge that spin.",
+  "The wheel has muted you for dramatic effect.",
+  "We’re reaching ‘consult a lawyer’ levels of persistence.",
+  "You’re arguing with probability and it’s winning with style.",
 ];
 
 

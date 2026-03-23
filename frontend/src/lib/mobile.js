@@ -1,25 +1,24 @@
 export function normalizeMobileNumber(rawMobileNumber) {
   const digitsOnly = rawMobileNumber.replace(/\D/g, "");
+  const bangladeshMobilePattern = /^01[3-9]\d{8}$/;
+  const bangladeshMobilePatternIntl = /^8801[3-9]\d{8}$/;
+  const bangladeshMobilePatternShortIntl = /^1[3-9]\d{8}$/;
 
   if (!digitsOnly) {
     throw new Error("Mobile number is required.");
   }
 
-  if (digitsOnly.startsWith("880") && digitsOnly.length === 13) {
+  if (bangladeshMobilePatternIntl.test(digitsOnly)) {
     return digitsOnly;
   }
 
-  if (digitsOnly.startsWith("0") && digitsOnly.length === 11) {
+  if (bangladeshMobilePattern.test(digitsOnly)) {
     return `88${digitsOnly}`;
   }
 
-  if (digitsOnly.startsWith("1") && digitsOnly.length === 10) {
+  if (bangladeshMobilePatternShortIntl.test(digitsOnly)) {
     return `880${digitsOnly}`;
   }
 
-  if (digitsOnly.length < 10) {
-    throw new Error("Mobile number format looks wrong.");
-  }
-
-  return digitsOnly;
+  throw new Error("Enter a valid Bangladesh mobile number.");
 }

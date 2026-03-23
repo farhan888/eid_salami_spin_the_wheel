@@ -52,7 +52,7 @@ export default function SpinWheel({ message, onCenterTap, onComplete, phase, rew
       ? "Your reward is locked in by the backend already. This tap just starts the theatre."
       : phase === "revealed"
         ? "Tempted to tap again? The wheel has opinions."
-        : "Backend-chosen destiny. Frontend-approved theatrics.";
+        : "মুনাজাত ধর ভাই, এখন আর কিছু করার নাই।";
 
   return (
     <div className="card wheel-card">
@@ -73,15 +73,17 @@ export default function SpinWheel({ message, onCenterTap, onComplete, phase, rew
         >
           {segments.map((segment, index) => {
             const angleSize = 360 / segments.length;
-            const rotate = index * angleSize;
+            const rotate = index * angleSize + angleSize / 2;
 
             return (
               <div
                 className="wheel-label"
                 key={segment.key}
-                style={{ transform: `translateX(-50%) rotate(${rotate}deg)` }}
+                style={{ transform: `rotate(${rotate}deg)` }}
               >
-                <span style={{ transform: `rotate(${angleSize / 2}deg)` }}>{segment.label}</span>
+                <span style={{ transform: `translateX(-50%) rotate(${-rotate}deg)` }}>
+                  {segment.label}
+                </span>
               </div>
             );
           })}
