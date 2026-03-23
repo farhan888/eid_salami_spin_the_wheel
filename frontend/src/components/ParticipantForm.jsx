@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+import { normalizeMobileNumber } from "../lib/mobile";
+
 
 const initialFormState = {
   name: "",
@@ -9,13 +11,36 @@ const initialFormState = {
 export default function ParticipantForm({ busy, message, onSubmit }) {
   const [formValues, setFormValues] = useState(initialFormState);
   const [validationError, setValidationError] = useState("");
+  const [inlineMobileError, setInlineMobileError] = useState("");
+
+  function validateMobileNumber(value) {
+    const trimmedValue = value.trim();
+    const digitsOnly = trimmedValue.replace(/\D/g, "");
+
+    if (!trimmedValue || digitsOnly.length < 10) {
+      setInlineMobileError("");
+      return;
+    }
+
+    try {
+      normalizeMobileNumber(trimmedValue);
+      setInlineMobileError("");
+    } catch {
+      setInlineMobileError("Enter a valid Bangladesh mobile number.");
+    }
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
+
     setFormValues((currentValues) => ({
       ...currentValues,
       [name]: value,
     }));
+
+    if (name === "mobileNumber") {
+      validateMobileNumber(value);
+    }
   }
 
   async function handleSubmit(event) {
@@ -30,6 +55,15 @@ export default function ParticipantForm({ busy, message, onSubmit }) {
 
     if (!trimmedMobileNumber) {
       setValidationError("Add your mobile number before the wheel gets impatient.");
+      return;
+    }
+
+    try {
+      normalizeMobileNumber(trimmedMobileNumber);
+    } catch (error) {
+      const nextError = error instanceof Error ? error.message : "Enter a valid Bangladesh mobile number.";
+      setValidationError(nextError);
+      setInlineMobileError(nextError);
       return;
     }
 
@@ -66,6 +100,7 @@ export default function ParticipantForm({ busy, message, onSubmit }) {
           <span>Bkash number</span>
           <input
             autoComplete="tel"
+            aria-invalid={inlineMobileError ? "true" : "false"}
             disabled={busy}
             id="mobileNumber"
             inputMode="numeric"
@@ -75,6 +110,8 @@ export default function ParticipantForm({ busy, message, onSubmit }) {
             type="tel"
             value={formValues.mobileNumber}
           />
+
+          {inlineMobileError && <p className="field-error">{inlineMobileError}</p>}
         </label>
 
         {(validationError || message) && (
